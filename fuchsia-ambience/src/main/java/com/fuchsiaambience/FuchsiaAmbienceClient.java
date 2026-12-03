@@ -42,6 +42,9 @@ public class FuchsiaAmbienceClient implements ClientModInitializer {
         // Gives the particle end-rod style movement. The look comes from our own texture.
         ParticleFactoryRegistry.getInstance().register(FuchsiaAmbience.FUCHSIA_GLOW, EndRodParticle.Provider::new);
 
+        // Forces chat text size to 84% a few seconds after launch and after every join.
+        ChatScaleEnforcer.register();
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ClientLevel level = client.level;
             if (level == null || client.player == null || client.isPaused()) {
